@@ -1,50 +1,76 @@
-# Welcome to your Expo app 👋
+# curriculum-RN
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Este é o repositório do app mobile construído com Expo e TypeScript. O projeto usa o roteador baseado em arquivos do Expo (`expo-router`) e contém componentes, hooks e exemplos de layout prontos para desenvolvimento.
 
-## Get started
+## Tecnologias principais
 
-1. Install dependencies
+- Expo (SDK) + Expo Router
+- React Native
+- React 19
+- TypeScript
+- ESlint (configuração via `eslint-config-expo`)
 
-   ```bash
-   npm install
-   ```
+## Estrutura resumida do projeto
 
-2. Start the app
+- `app/` - código da aplicação (file-based routing). Arquivos como `_layout.tsx`, `modal.tsx` e as telas estão aqui.
+- `components/` - componentes reutilizáveis (UI, ícones, utilitários visuais).
+- `assets/` - imagens e recursos estáticos.
+- `hooks/` - hooks personalizados usados pela app.
+- `constants/` - constantes de tema e configurações.
+- `scripts/` - scripts utilitários do projeto (ex: `reset-project.js`).
 
-   ```bash
-   npx expo start
-   ```
+Edite principalmente arquivos dentro de `app/` para trabalhar nas telas e navegação.
 
-In the output, you'll find options to open the app in a
+## Scripts úteis
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Os scripts disponíveis no `package.json` deste pacote são:
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- `npm install` - instala dependências
+- `npm run start` - inicia o Metro/Expo DevTools (`expo start`)
+- `npm run android` - inicia o projeto e tenta abrir no Android
+- `npm run ios` - inicia o projeto e tenta abrir no iOS
+- `npm run web` - inicia a versão web (Expo for Web)
+- `npm run lint` - executa o linter (expo lint)
+- `npm run reset-project` - script customizado que reseta a pasta `app` (ver `scripts/reset-project.js`)
 
-## Get a fresh project
+## Como rodar localmente
 
-When you're ready, run:
+Pré-requisitos:
 
-```bash
-npm run reset-project
+- Node.js (recomenda-se uma versão LTS atual)
+- npm ou Yarn
+- (Opcional) Emuladores/simulators configurados para Android / iOS
+
+Com o PowerShell (Windows) ou outro terminal, execute:
+
+```powershell
+# instalar dependências
+npm install
+
+# abrir o painel do Expo (web, emuladores, dispositivo físico)
+npx expo start
+
+# atalhos úteis
+npm run android   # abre no Android
+npm run ios       # abre no iOS
+npm run web       # abre no navegador
+npm run lint      # executa o lint
+npm run reset-project # reseta o diretório app (veja scripts/reset-project.js)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Dica: escaneie o QR code do Expo DevTools com um dispositivo físico para abrir no Expo Go (se aplicável) ou use development builds conforme necessário.
 
-## Learn more
+## Contribuindo
 
-To learn more about developing your project with Expo, look at the following resources:
+- Faça um fork e crie uma branch com o seu feature/fix.
+- Abra um pull request descrevendo a mudança.
+- Verifique se o linter (`npm run lint`) passa.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Observações
 
-## Join the community
+- O projeto está configurado para TypeScript. Tipos principais estão nas dependências dev.
+- A maior parte da navegação e estrutura usa o `expo-router` (veja `app/_layout.tsx`).
 
-Join our community of developers creating universal apps.
+## Status
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Repositório privado. Ajuste a licença/contribuição conforme necessário.
